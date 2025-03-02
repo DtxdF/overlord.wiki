@@ -1,0 +1,39 @@
+# Installing Overlord
+
+## Dependencies
+
+* `sysutils/appjail` or `sysutils/appjail-devel`
+* `sysutils/py-director`
+* `net/beanstalkd`
+* `databases/memcached`
+* `sysutils/py-supervisor`
+
+## Ports
+
+**TODO**
+
+## Devel
+
+```sh
+git clone https://github.com/DtxdF/overlord.git
+cd ./overlord/
+make
+cp .overlord.yml /usr/local/etc/overlord.yml # See note#1
+chmod 600 /usr/local/etc/overlord.yml
+cp supervisord/supervisord.conf /usr/local/etc/supervisord.conf # See note#2
+mkdir -p /usr/local/etc/supervisord.d
+cp supervisord/supervisord.d/overlord.ini /usr/local/etc/supervisord.d
+service supervisord start
+```
+
+`/opt` is used to install Overlord files such as man pages, so you can set `-M /opt/pipx/venvs/overlord/share/man` to `man(1)` and view the contents:
+
+```sh
+man -M /opt/pipx/venvs/overlord/share/man overlord
+man -M /opt/pipx/venvs/overlord/share/man 5 overlord-spec
+```
+
+**Notes**:
+
+1. See [Configuring Overlord](./configure) before starting Overlord processes.
+2. See [Configuring Supervisord](./supervisord) before starting supervisord.
