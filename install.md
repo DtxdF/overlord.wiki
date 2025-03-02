@@ -23,6 +23,7 @@ chmod 600 /usr/local/etc/overlord.yml
 cp supervisord/supervisord.conf /usr/local/etc/supervisord.conf # See note#2
 mkdir -p /usr/local/etc/supervisord.d
 cp supervisord/supervisord.d/overlord.ini /usr/local/etc/supervisord.d
+mkdir -p /var/log/overlord
 service supervisord start
 ```
 
