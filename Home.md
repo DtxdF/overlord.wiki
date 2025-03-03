@@ -5,8 +5,8 @@
 # How-to ...
 
 * [...install Overlord](./install)
-* [..configure Overlord](./configure)
-* [..configure Supervisord](./supervisord)
+* [...configure Overlord](./configure)
+* [...configure Supervisord](./supervisord)
 
 # Support
 
