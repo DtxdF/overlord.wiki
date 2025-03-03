@@ -8,6 +8,7 @@
 * [...configure Overlord](./configure)
 * [...configure Supervisord](./supervisord)
 * [...deploy a project](./deploy)
+* [...deploy a FreeBSD VM](./freebsd_vm)
 
 # Support
 
