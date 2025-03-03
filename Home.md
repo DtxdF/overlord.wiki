@@ -7,6 +7,7 @@
 * [...install Overlord](./install)
 * [...configure Overlord](./configure)
 * [...configure Supervisord](./supervisord)
+* [...deploy a project](./deploy)
 
 # Support
 
