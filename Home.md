@@ -9,6 +9,7 @@
 * [...configure Supervisord](./supervisord)
 * [...deploy a project](./deploy)
 * [...deploy a FreeBSD VM](./freebsd_vm)
+* [...create metadata](./metadata.md)
 
 # Support
 
