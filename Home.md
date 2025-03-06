@@ -10,6 +10,7 @@
 * [...deploy a project](./deploy)
 * [...deploy a FreeBSD VM](./freebsd_vm)
 * [...create metadata](./metadata)
+* [...create a VM tunneled through TOR](./tor)
 
 # Support
 
