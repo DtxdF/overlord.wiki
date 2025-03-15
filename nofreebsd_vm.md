@@ -15,7 +15,7 @@ Another thing to keep in mind is the VM template. The vm-bhyve wiki has some goo
 
 Having said all that, here is our deployment file for deploying Kicksecure:
 
-**spo.yml**:
+**kicksecure.yml**:
 
 ```yaml
 kind: vmJail
@@ -55,8 +55,8 @@ I have chosen NFSv4 for simplicity. If you choose SSHFS, you need to configure a
 **Deploy**:
 
 ```console
-$ overlord apply -f spo.yml
-$ overlord get-info -f spo.yml -t projects --filter-per-project
+$ overlord apply -f kicksecure.yml
+$ overlord get-info -f kicksecure.yml -t projects --filter-per-project
 datacenter: http://127.0.0.1:8888
   entrypoint: main
   chain: None
