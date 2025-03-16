@@ -12,6 +12,7 @@
 * [...create metadata](./metadata)
 * [...create a VM tunneled through TOR](./tor)
 * [...deploy a non-FreeBSD VM](./nofreebsd_vm)
+* [...set up a HA etcd cluster](./etcd)
 
 # Support
 
