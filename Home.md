@@ -14,6 +14,7 @@
 * [...deploy a non-FreeBSD VM](./nofreebsd_vm)
 * [...set up a HA etcd cluster](./etcd)
 * [...configure TLS](./tls)
+* [...use SkyDNS with CoreDNS](./skydns)
 
 # Support
 
