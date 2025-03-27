@@ -15,6 +15,7 @@
 * [...set up a HA etcd cluster](./etcd)
 * [...configure TLS](./tls)
 * [...use SkyDNS with CoreDNS](./skydns)
+* [...auto-scale projects (part 1)](./autoscale-p1)
 
 # Support
 
