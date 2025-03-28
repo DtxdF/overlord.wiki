@@ -16,6 +16,7 @@
 * [...configure TLS](./tls)
 * [...use SkyDNS with CoreDNS](./skydns)
 * [...auto-scale projects (part 1)](./autoscale-p1)
+* [...use HAProxy with Data Plane API](./dataplaneapi)
 
 # Support
 
