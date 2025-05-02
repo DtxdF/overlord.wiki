@@ -1,6 +1,18 @@
 # Installing Overlord
 
-## Dependencies
+## Prerequisites
+
+### Configuration
+
+* `rctl(4)`: You need to enable it in `loader.conf(5)` and reboot your system:
+  
+  **/boot/loader.conf**:
+
+  ```
+  kern.racct.enable=1
+  ```
+
+### Dependencies
 
 * `sysutils/appjail` or `sysutils/appjail-devel`
 * `sysutils/py-director`
