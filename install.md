@@ -22,7 +22,9 @@
 
 ## Ports
 
-See [Bug 285751](https://bugs.freebsd.org/bugzilla/show_bug.cgi?id=285751)
+```sh
+pkg install -y py311-overlord
+```
 
 ## Devel
 
