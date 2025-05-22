@@ -96,13 +96,13 @@ metadata:
           - base.txz
           - kernel.txz
         osArch: amd64
-        osVersion: '${fbsdver}-RELEASE'
+        osVersion: '${fbsdver}'
         % else:
         type: 'appjailImage'
         entrypoint: 'gh+AppJail-makejails/pkgbase'
         imageName: 'pkgbase'
         imageArch: 'amd64'
-        imageTag: '${fbsdver}-full'
+        imageTag: '${fbsdver}'
         % endif
       disk:
         scheme: 'gpt'
@@ -240,7 +240,7 @@ appConfig:
   ncpu: '2'
   memory: '1G'
   disk: '10G'
-  fbsdver: '14.2'
+  fbsdver: '14.2-RELEASE'
   swap: '2G'
   hostname: 'vmtest001'
 ```
@@ -262,7 +262,7 @@ appConfig:
   ncpu: '2'
   memory: '1G'
   disk: '10G'
-  fbsdver: '14'
+  fbsdver: '14.2-full'
   swap: '2G'
   hostname: 'vmtest002'
   appvm_use_pkgbase: '1'
@@ -615,7 +615,7 @@ ED25519 key fingerprint is SHA256:2UW4e2O3hPCDZhTz1UwF323KvAeZuJPHvK1I7gRha+Y.
 This key is not known by any other names.
 Are you sure you want to continue connecting (yes/no/[fingerprint])? yes
 Warning: Permanently added '100.115.122.94' (ED25519) to the list of known hosts.
-14.3-PRERELEASE
+14.2-RELEASE
 ```
 
 An interesting fact about `appConfig` is that although you deploy the template in multiple chains, only the first matching one is used. Obviously, this is for redundancy in case a chain is down.
