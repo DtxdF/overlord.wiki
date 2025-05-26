@@ -478,7 +478,7 @@ metadata:
     RUN /seaweedfs-mount.sh
 ```
 
-The metadata will be displayed in several chains. Not all chains will use all the metadata we define, but for convenience we will include them all in a single deployment file.
+The metadata will be stored in several chains. Not all chains will use all the metadata we define, but for convenience we will include them all in a single deployment file.
 
 Although it contains dozens of lines, it is very easy to understand. Each Makejail will copy a script from the host to the jail and run them in the `start` stage using `RUN` which will allow us to define environment variables from the Director file that we will see later.
 
