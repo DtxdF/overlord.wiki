@@ -19,6 +19,7 @@
 * [...use HAProxy with Data Plane API](./dataplaneapi)
 * [...deploy an appConfig deployment](./appconfig)
 * [...deploy SeaweedFS](./seaweedfs)
+* [...deploy VMs using cloud-init](./cloud-init)
 
 # Support
 
