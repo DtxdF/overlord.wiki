@@ -20,6 +20,7 @@
 * [...deploy an appConfig deployment](./appconfig)
 * [...deploy SeaweedFS](./seaweedfs)
 * [...deploy VMs using cloud-init](./cloud-init)
+* [...deploy VMs with ephemeral jails](./ephemeral)
 
 # Support
 
