@@ -746,7 +746,7 @@ And this is where `datastore` is most valuable: `datastore` will create the subd
 
 **console**:
 
-```
+```console
 $ overlord apply -f debian.yml
 $ overlord get-info -f debian.yml -t projects --filter-per-project
 datacenter: http://controller.namespace.lan:8888
