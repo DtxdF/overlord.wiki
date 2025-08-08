@@ -1130,7 +1130,6 @@ diskLayout:
 ```console
 $ overlord apply -f app.yml
 $ overlord get-info -f app.yml -t projects --filter-per-project
-overlord get-info -f freebsd-gui/fbsd143.yml -t projects --filter-per-project
 datacenter: http://controller.namespace.lan:8888
   entrypoint: main
   chain: None
