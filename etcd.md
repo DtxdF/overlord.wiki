@@ -183,7 +183,7 @@ Most of the applications that are considered distributed have an integration wit
 5. Restart Overlord services.
 
    ```sh
-   supervisorctl restart all
+   supervisorctl restart overlord:
    ```
 
 As mentioned, there are many distributed projects that can use etcd. In later articles we will use this etcd cluster to demonstrate how Overlord can integrate with other services.
