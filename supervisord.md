@@ -1,5 +1,7 @@
 # Configuring Supervisord
 
+**WARNING**: This is an advanced topic. Overlord ships with safe defaults that work in most environments, so you don't need to configure the following unless strictly necessary.
+
 The supervisord configuration that is sent with Overlord can be configured in some parts not to get information that is considered "extra" or basically not to get information that we don't want. An example is the `poll-jail-extras`:
 
 ```
