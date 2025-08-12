@@ -1,8 +1,8 @@
 # Configuring Overlord
 
-Before starting Overlord, it is a good idea to set up a few things like the secret key used to generate Json Web Tokens, API labels and keywords that you probably won't need to collect.
+Overlord ships with safe defaults that work for most installations, however, some parameters may or may not be suitable for all use cases, so it is worth spending a little time configuring them.
 
-Remember that for each change you make, the Overlord processes must be restarted for the new configuration settings to take effect, or in other words: `supervisorctl restart all`.
+Note that after changing a parameter you must restart the Overlord processes using `supervisorctl restart overlord:`. The `overlord-watch-commands` process is not included in the `overlord` process group so you must restart it individually. The reason for not including the `overlord-watch-commands` process in the `overlord` process group is that it is designed to be minimally configured so it should be rare when it needs to be restarted and should not be restarted unless strictly necessary as doing so may cancel currently running jobs.
 
 For more details, read the man pages.
 
@@ -25,17 +25,9 @@ Overlord uses a default configuration when one is not specified and can be viewe
 ...
 ```
 
-## Secret key
+## Number of jobs
 
-```yaml
-secret_key: 'mysupersecretsecret123@'
-```
-
-Once the new secret key is configured, the tokens will be signed using that key.
-
-```sh
-OVERLORD_CONFIG=/usr/local/etc/overlord.yml overlord gen-token
-```
+The default number of jobs (`max_watch_commands`) is the number of available CPUs and this parameter is essential for the `overlord-watch-commands` process. It represents the maximum number of processes spawned by this command, processes in charge of creating projects and VMs.
 
 ## API labels
 
@@ -49,24 +41,28 @@ labels:
 
 Although you can use any labels you want, at least put `all` as a label, so if users want to deploy to all machines they can use that label as a convention.
 
-## Keywords
-
-Overlord collects information from your jails via AppJail. It specifically calls AppJail for each keyword. An example is `appjail-jail(1)`, but many commands have many keywords. Maybe you don't want to collect all the keywords, a few is better in your case. In my system, for example, for the healthcheckers I'm comfortable to get only the `status` keyword value, which is required when AutoScaling:
-
-```yaml
-polling:
-  keywords:
-    healthcheck:
-      - status
-```
-
 ## Skew
 
-Polling is used to get the information from the jails. In simple words, a loop is used to run AppJail and get the information from the jails. Each poll command has an interval that can be configured, but there is another number that applies to all poll commands, which is the "skew", a random number generated from a range. The skew will be added to the interval of each command when `time.sleep(...)` is executed. This serves to balance the poll commands a little better so that they are not all executed at the same time.
+Overlord reads from disk directly, or indirectly using AppJail commands. In most cases the former is enough and the most efficient way to get the information available from the jails, but the latter is used to get more complex information such as that used by `appjail-jail(1)` which is a bit slower. Overlord processes perform the above operation in a loop or, in other words, through a polling mechanism so it may be worthwhile to configure the interval used.
 
 ```yaml
 polling:
-  skew: [16, 24]
+  skew: [6, 10]
 ```
 
-Overlord will send the collected information to memcached and tornado will display it. A not so high number is recommended to keep the information up to date.
+The `skew` represents a range of numbers (`min`, `max`) and is used to calculate a random number that is added to each interval of each command, so it is not so deterministic. A not so high number is recommended to keep the information up-to-date as fast as possible.
+
+## Heartbeat
+
+A useful feature of Overlord is "Smart Timeouts" (also known as Circuit Breakers), but they are not proactive. Heartbeats are a complement to "Smart Timeouts" to detect when a chain is unavailable by "pinging" it. They are not enabled by default, as you may not want to have a process making HTTP requests at random intervals, however they are easy to configure.
+
+```yaml
+polling:
+  heartbeat: 10
+```
+
+The `overlord-poll-heartbeat` process is in charge of performing the described operation, but when the previous parameter is not configured it exits without doing anything, so it is necessary to start it.
+
+```sh
+supervisorctl start overlord:overlord-poll-heartbeat
+```
