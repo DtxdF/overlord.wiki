@@ -21,6 +21,7 @@
 * [...deploy SeaweedFS](./seaweedfs)
 * [...deploy VMs using cloud-init](./cloud-init)
 * [...deploy VMs with ephemeral jails](./ephemeral)
+* [...use GitOps with Overlord](./gitops)
 
 # Support
 
