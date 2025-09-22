@@ -103,19 +103,19 @@ datacenter: http://127.0.0.1:8888
 But we are not done, we need to use a VNC client and connect to the VM. That is why we need to specify `loader: uefi` in our template, so that VNC works smoothly.
 
 <p align="center">
-    <img src="https://imgur.com/T4gHX1d.png" width="60%" height="auto">
+    <img src="assets/img/T4gHX1d.png" width="60%" height="auto">
     <br />
     Connecting...
 </p>
 
 <p align="center">
-	<img src="https://imgur.com/RKRWmtA.png" width="60%" height="auto">
+	<img src="assets/img/RKRWmtA.png" width="60%" height="auto">
 	<br />
 	Boot menu
 </p>
 
 <p align="center">
-	<img src="https://imgur.com/x7jdNjO.png" width="60%" height="auto">
+	<img src="assets/img/x7jdNjO.png" width="60%" height="auto">
 	<br />
 	Configuring virtual network interface (1)
 </p>
@@ -123,49 +123,49 @@ But we are not done, we need to use a VNC client and connect to the VM. That is 
 It is not mandatory to install Kicksecure, but I show you the network parameters that I used and that depend on the Makejail (e.g. router).
 
 <p align="center">
-	<img src="https://imgur.com/2lQYRZm.png" width="60%" height="auto">
+	<img src="assets/img/2lQYRZm.png" width="60%" height="auto">
 	<br />
 	Configuring virtual network interface (2)
 </p>
 
 <p align="center">
-	<img src="https://imgur.com/4afHfD7.png" width="60%" height="auto">
+	<img src="assets/img/4afHfD7.png" width="60%" height="auto">
 	<br />
 	Configuring virtual network interface (3)
 </p>
 
 <p align="center">
-	<img src="https://imgur.com/T8O6HH5.png" width="60%" height="auto">
+	<img src="assets/img/T8O6HH5.png" width="60%" height="auto">
 	<br />
 	Configuring virtual network interface (4)
 </p>
 
 <p align="center">
-	<img src="https://imgur.com/5WuLXkl.png" width="60%" height="auto">
+	<img src="assets/img/5WuLXkl.png" width="60%" height="auto">
 	<br />
 	Testing network connection
 </p>
 
 <p align="center">
-	<img src="https://imgur.com/8JQKUpt.png" width="60%" height="auto">
+	<img src="assets/img/8JQKUpt.png" width="60%" height="auto">
 	<br />
 	Testing DNS
 </p>
 
 <p align="center">
-	<img src="https://imgur.com/DUiuBBq.png" width="60%" height="auto">
+	<img src="assets/img/DUiuBBq.png" width="60%" height="auto">
 	<br />
 	Installing Kicksecure (1)
 </p>
 
 <p align="center">
-	<img src="https://imgur.com/NxI72U1.png" width="60%" height="auto">
+	<img src="assets/img/NxI72U1.png" width="60%" height="auto">
 	<br />
 	Installing Kicksecure (2)
 </p>
 
 <p align="center">
-	<img src="https://imgur.com/FlmtW8q.png" width="60%" height="auto">
+	<img src="assets/img/FlmtW8q.png" width="60%" height="auto">
 	<br />
 	Installing Kicksecure (3)
 </p>
@@ -173,13 +173,13 @@ It is not mandatory to install Kicksecure, but I show you the network parameters
 Instead of restarting the virtual machine, shut it down because we need to set a new parameter in our deployment file.
 
 <p align="center">
-	<img src="https://imgur.com/gAKKRii.png" width="60%" height="auto">
+	<img src="assets/img/gAKKRii.png" width="60%" height="auto">
 	<br />
 	Installing Kicksecure (4)
 </p>
 
 <p align="center">
-	<img src="https://imgur.com/oTOlBqt.png" width="60%" height="auto">
+	<img src="assets/img/oTOlBqt.png" width="60%" height="auto">
 	<br />
 	Installing Kicksecure (5)
 </p>
@@ -218,7 +218,7 @@ datacenter: http://127.0.0.1:8888
 With the above configuration we have specified to vm-bhyve not to run the ISO again and instead use the virtual disk.
 
 <p align="center">
-	<img src="https://imgur.com/LbWDgPu.png" width="60%" height="auto">
+	<img src="assets/img/LbWDgPu.png" width="60%" height="auto">
 	<br />
 	Done.
 </p>

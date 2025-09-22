@@ -409,7 +409,7 @@ datacenter: http://controller.namespace.lan:8888
 After the webhook program is up and running, create a webhook at http://gitea.overlord.lan/*user*/*repository*/settings/hooks/gitea/new and configure it.
 
 <p align="center">
-    <img src="https://i.imgur.com/K3zLim6.png" width="60%" height="auto">
+    <img src="assets/img/K3zLim6.png" width="60%" height="auto">
 </p>
 
 
