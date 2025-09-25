@@ -23,6 +23,10 @@
 * [...deploy VMs with ephemeral jails](./ephemeral)
 * [...use GitOps with Overlord](./gitops)
 
+# Architecture
+
+[Architecture: A High-level Overview](./arch)
+
 # Support
 
 * [Telegram](https://t.me/appjail)
