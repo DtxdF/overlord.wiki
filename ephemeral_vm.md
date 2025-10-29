@@ -1,6 +1,6 @@
 # Deploying ephemeral VMs
 
-[![Watch the video](./assets/img/ephemeral_vm.png)](./assets/videos/ephemeral_vm.mp4)
+https://github.com/user-attachments/assets/2165be88-9fec-47e0-b0ea-b9ffde09978b
 
 "[The Ephemeral Concept](https://man.freebsd.org/cgi/man.cgi?query=appjail-ephemeral)" of AppJail is easy to implement in jails due to how easily they are managed, but virtual machines are just another way to achieve this, albeit a more complex one. In this article, we will implement "The Ephemeral Concept" on FreeBSD virtual machines using [nbdkit](https://freshports.org/net/nbdkit) as our server and [nbd-client-kmod](https://freshports.org/filesystems/nbd-client-kmod) as our client, so that in the end, everything we store on the NBD device will persist even after recreating the virtual machine, and everything we do not store within this device will be destroyed.
 
