@@ -138,6 +138,10 @@ ntfy_publish()
 
 get_changed_files()
 {
+    local seen_list
+
+    seen_list=`mktemp -t overlord-deployment` || exit $?
+
     git diff --name-only "${LAST_COMMIT_HASH}" | while IFS= read -r file; do
         if [ ! -f "${file}" ]; then
             continue
@@ -149,6 +153,23 @@ get_changed_files()
             continue
         fi
 
+        is_seen=false
+
+        # This is necessary to avoid reading the index two or more times due to
+        # multiple modified files in the same base directory.
+        while IFS= read -r seen; do
+            if [ "${seen}" = "${basedir}" ]; then
+                is_seen=true
+                break
+            fi
+        done < "${seen_list}"
+
+        if ${is_seen}; then
+            continue
+        fi
+
+        printf "%s\n" "${basedir}" >> "${seen_list}" || exit $?
+
         index_file="${basedir}/index.txt"
 
         if [ ! -f "${index_file}" ]; then
@@ -156,16 +177,18 @@ get_changed_files()
         fi
 
         cat -- "${index_file}" | xargs -I % echo "${basedir}/%"
-    done
+    done || return $?
 
-    return $?
+    rm -f -- "${seen_list}"
+
+    return 0
 }
 
 set -ex
 set -o pipefail
 
 if [ ! -f "${LAST_COMMIT_FILE}" ]; then
-    LAST_COMMIT_HASH=`git rev-parse HEAD`
+    LAST_COMMIT_HASH=`git rev-parse HEAD~1`
 
     echo "${LAST_COMMIT_HASH}" > "${LAST_COMMIT_FILE}"
 else
