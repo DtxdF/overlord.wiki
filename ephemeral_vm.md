@@ -320,6 +320,7 @@ metadata:
                   zfs create -o mountpoint=/ ${OVERLORD_UUID}/ROOT/default
                   zfs create -o mountpoint=/home ${OVERLORD_UUID}/home
                   zfs create -o mountpoint=/tmp -o exec=on -o setuid=off ${OVERLORD_UUID}/tmp
+                  chmod 1777 "${OVERLORD_MNTDIR}/tmp"
                   zfs create -o mountpoint=/usr -o canmount=off ${OVERLORD_UUID}/usr
                   zfs create -o setuid=off ${OVERLORD_UUID}/usr/ports
                   zfs create ${OVERLORD_UUID}/usr/src
@@ -329,6 +330,7 @@ metadata:
                   zfs create -o exec=off -o setuid=off ${OVERLORD_UUID}/var/log
                   zfs create -o atime=on ${OVERLORD_UUID}/var/mail
                   zfs create -o setuid=off ${OVERLORD_UUID}/var/tmp
+                  chmod 1777 "${OVERLORD_MNTDIR}/var/tmp"
                   zfs set mountpoint=/${POOL} ${OVERLORD_UUID}
                   zpool set bootfs=${OVERLORD_UUID}/ROOT/default ${OVERLORD_UUID}
                   mkdir -p "${OVERLORD_MNTDIR}/boot/zfs"
@@ -557,6 +559,7 @@ datacenter: http://controller.namespace.lan:8888
              + zfs create -o 'mountpoint=/' overlord-0059dd52-4743-41fc-97ac-ca001e3c7321/ROOT/default
              + zfs create -o 'mountpoint=/home' overlord-0059dd52-4743-41fc-97ac-ca001e3c7321/home
              + zfs create -o 'mountpoint=/tmp' -o 'exec=on' -o 'setuid=off' overlord-0059dd52-4743-41fc-97ac-ca001e3c7321/tmp
+             + chmod 1777 /usr/local/appjail/jails/test-vm/jail/mnt/tmp
              + zfs create -o 'mountpoint=/usr' -o 'canmount=off' overlord-0059dd52-4743-41fc-97ac-ca001e3c7321/usr
              + zfs create -o 'setuid=off' overlord-0059dd52-4743-41fc-97ac-ca001e3c7321/usr/ports
              + zfs create overlord-0059dd52-4743-41fc-97ac-ca001e3c7321/usr/src
@@ -566,6 +569,7 @@ datacenter: http://controller.namespace.lan:8888
              + zfs create -o 'exec=off' -o 'setuid=off' overlord-0059dd52-4743-41fc-97ac-ca001e3c7321/var/log
              + zfs create -o 'atime=on' overlord-0059dd52-4743-41fc-97ac-ca001e3c7321/var/mail
              + zfs create -o 'setuid=off' overlord-0059dd52-4743-41fc-97ac-ca001e3c7321/var/tmp
+             + chmod 1777 /usr/local/appjail/jails/test-vm/jail/mnt/var/tmp
              + zfs set 'mountpoint=/tank' overlord-0059dd52-4743-41fc-97ac-ca001e3c7321
              + zpool set 'bootfs=overlord-0059dd52-4743-41fc-97ac-ca001e3c7321/ROOT/default' overlord-0059dd52-4743-41fc-97ac-ca001e3c7321
              + mkdir -p /usr/local/appjail/jails/bsdtest/jail/mnt/boot/zfs
