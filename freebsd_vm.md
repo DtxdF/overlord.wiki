@@ -76,7 +76,7 @@ This deployment works as follows: A director file is created (overlord does this
      sysrc -f /mnt/etc/rc.conf hostname=myvm
 
      cat << EOF > /mnt/etc/resolv.conf
-     nameserver 172.0.0.1
+     nameserver 172.16.0.1
      EOF
 
      mkdir -p /mnt/usr/local/etc/pkg/repos

@@ -52,7 +52,7 @@ cloud-init:
               via: 192.168.8.1
         nameservers:
           search: []
-          addresses: [172.0.0.1]
+          addresses: [172.16.0.1]
   user-data:
     resize_rootfs: True
     manage_etc_hosts: localhost

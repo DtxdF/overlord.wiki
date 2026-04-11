@@ -173,7 +173,7 @@ deployIn:
 metadataPrefix: pubVM
 metadata:
   resolv.conf: |
-    nameserver 172.0.0.1
+    nameserver 172.16.0.1
   loader.conf: |
     kern.geom.label.disk_ident.enable="0"
     kern.geom.label.gptid.enable="0"
