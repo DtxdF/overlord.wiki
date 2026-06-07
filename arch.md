@@ -41,7 +41,7 @@ Below is a brief description of each `poll-*` process:
 * `poll-jail-extras`: Get more than just basic information about each jail using the list of jails retrieved by `poll-jails`.
 * `poll-jail-stats`: Get the resource consumption provided by `rctl(8)` for each jail using the list of jails retrieved by `poll-jails`.
 * `poll-projects`: Get the list of Director projects in your system.
-* `poll-project-info`: Get information about each project project using the list of projects retrieved by `poll-projects`.
+* `poll-project-info`: Get information about each project using the list of projects retrieved by `poll-projects`.
 
 There are a few other `poll-` processes that don't retrieve information *per se*, but perform other useful tasks for the network:
 
