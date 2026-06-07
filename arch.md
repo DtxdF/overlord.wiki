@@ -25,7 +25,7 @@ In this way, we can identify a faulty chain with a reactive and proactive approa
 ## Node Architecture
 
 <p align="center">
-    <img src="assets/img/arch/node-arch.jpg" />
+    <img src="assets/img/arch/node-arch.png" />
 </p>
 
 We have a basic idea of how Overlord works as a whole with a set of fictional chains described above, but what is inside the chain?
@@ -57,3 +57,15 @@ Below is a brief description of each `watch-*` process:
 * `watch-projects`: Wait for jobs to create, destroy or cancel a project.
 * `watch-vm`: Wait for jobs to create or destroy a VM.
 * `watch-commands`: Runs the internal task that performs the actual work of creating virtual machines or jails.
+
+### Adaptive Polling
+
+To avoid overloading the system with CPU and disk I/O operations when retrieving information about jails, projects, and virtual machines, Overlord implements a smarter, more dynamic, and adaptive polling system.
+
+Overlord stores an internal timestamp for each `poll-*` process (and for `poll-jail-extras`, there is a timestamp for each element such as `cpuset`, `devfs`, `expose`, etc.). This timestamp is updated after the user requests information via the API to determine whether Overlord should perform polling or simply enter standby mode.
+
+In Overlord's configuration file, there are parameters that affect the polling frequency (in addition to the interval for each `poll-*` process), such as the Polling Window, Idle Penalty, Maximum Idle Time, and Maximum Idle Penalty. The Polling Window is used to perform polling during the specified time only after the timestamp has been updated. The Idle Penalty increases the Maximum Idle Time. The Maximum Idle time indicates how many seconds the system is considered inactive. If Overlord detects this, it increases this time, but forces a poll. Once the Maximum Idle Penalty is reached, Overlord will force a timestamp update, performing a new poll and repeating the steps described.
+
+In this way, Overlord will be more efficient, reflecting reality when necessary without losing its asynchronous advantages.
+
+There is a special case: `watch-projects` and `watch-vm` will update all timestamps, as there is a possibility that a new jail, virtual machine, or project will be created or destroyed.
