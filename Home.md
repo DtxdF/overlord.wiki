@@ -23,6 +23,7 @@
 * [...deploy VMs with ephemeral jails](./ephemeral)
 * [...use GitOps with Overlord](./gitops)
 * [...deploy ephemeral VMs](./ephemeral_vm)
+* [...work with secrets](./secrets)
 
 # Architecture
 
